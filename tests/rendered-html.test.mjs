@@ -41,3 +41,12 @@ test("the shared HTML template renders Markdown", async () => {
   assert.match(template, /remarkGfm/);
   assert.match(page, /<KnowledgeArticle markdown=\{topicMarkdown\}/);
 });
+
+test("the standalone resume module is public and read-only", async () => {
+  const resume = await readFile(new URL("../github-pages/resume/index.html", import.meta.url), "utf8");
+  assert.match(resume, /Guanlin Li/);
+  assert.match(resume, /Download PDF/);
+  assert.doesNotMatch(resume, /contenteditable="true"/);
+  assert.doesNotMatch(resume, /class="toolbar"/);
+  await access(new URL("../github-pages/resume/Guanlin-Li-Resume.pdf", import.meta.url));
+});

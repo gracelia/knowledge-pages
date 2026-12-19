@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guanlin Li — Resume — Full-stack Engineer</title>
+  <meta name="description" content="Guanlin Li — Software engineer with 12 years of experience delivering enterprise systems end to end: legacy modernization, data migration, and full-stack delivery.">
+  <link rel="canonical" href="https://gracelia.github.io/knowledge-pages/resume/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Guanlin Li — Resume">
+  <meta property="og:description" content="Software engineer with 12 years of experience delivering enterprise systems end to end.">
+  <meta property="og:url" content="https://gracelia.github.io/knowledge-pages/resume/">
+  <style>
+    /* ===== Page System: A4, 20mm margins ===== */
+    @page { size: A4 portrait; margin: 20mm; }
+
+    :root {
+      --ink: #0a0a0a;
+      --sub: #6b6b66;
+      --line: #d9d9d2;
+      --line-soft: #e6e6df;
+      --paper: #ffffff;
+      --paper-2: #f7f7f4;
+      --accent: #facc15;
+      --accent-ink: #0a0a0a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--paper); }
+    body {
+      font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--paper);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ===== Sheet ===== */
+    .sheet {
+      width: 210mm; min-height: 0; padding: 20mm;
+      margin: 0 auto; background: var(--paper);
+    }
+    .page-break { break-before: auto; }
+    body[data-page-mode="continuous"] { width: 100%; }
+    body[data-page-mode="continuous"] .sheet { width: 210mm; }
+    body[data-page-mode="continuous"] .sheet + .sheet { padding-top: 0; }
+    @media screen {
+      body[data-page-mode="paged"] { min-height: 100vh; padding: 12mm 0; background: #eef0f3; }
+      body[data-page-mode="paged"] .sheet {
+        min-height: 297mm; margin: 0 auto 12mm;
+        background: #fff; box-shadow: 0 2px 18px rgba(10, 10, 10, .15);
+      }
+      body[data-page-mode="paged"] .sheet:last-of-type { margin-bottom: 0; }
+      body[data-page-mode="continuous"] { background: #fff; }
+      body[data-page-mode="continuous"] .sheet { margin: 0 auto; box-shadow: none; }
+    }
+    @media print {
+      .sheet { padding: 0; width: auto; min-height: 0; }
+      body[data-page-mode="paged"] .sheet { margin: 0; box-shadow: none; }
+      body[data-page-mode="continuous"] .sheet { margin: 0; box-shadow: none; }
+    }
+
+    /* ===== Header Block ===== */
+    .opening-spacer { height: 8pt; line-height: 1; }
+
+    .opening-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .name {
+      font-size: 26px; font-weight: 800; line-height: 1; color: var(--ink);
+    }
+
+    .contact {
+      font-size: 13px; text-align: right; line-height: 1.5; color: var(--sub);
+    }
+
+    /* Keyword tags */
+    .kw { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; }
+    .kw span {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      padding: 3px 10px 4px;
+      border: 1.5px solid var(--ink);
+      border-right-width: 3px;
+      border-bottom-width: 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* ===== Section Heading: black underline ===== */
+    .section-heading {
+      font-size: 17px; font-weight: 800; line-height: 1;
+      margin: 22px 0 12px 0; padding-bottom: 6px;
+      border-bottom: 2px solid var(--ink);
+      color: var(--ink);
+      break-after: avoid;
+    }
+
+    /* ===== Personal Info Line ===== */
+    .info-line {
+      font-size: 13px; line-height: 1.6; margin: 3px 0; color: var(--ink);
+    }
+    .info-line strong { font-weight: 600; }
+
+    /* ===== Work Experience: employer block ===== */
+    .employer-block {
+      padding: 4px 0 2px 0;
+      margin: 0 0 4px 0;
+      break-inside: avoid;
+    }
+    .employer-line {
+      font-size: 15px; font-weight: 700; line-height: 1.3;
+      margin: 0 0 2px 0; color: var(--ink);
+    }
+    .employer-summary {
+      font-size: 13px; line-height: 1.5; margin: 0; color: var(--sub);
+    }
+
+    /* ===== Project Card ===== */
+    .proj {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 8px 0;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .proj-title {
+      font-size: 15px; font-weight: 700; line-height: 1.3;
+      margin: 0 0 6px 0; color: var(--ink);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    .proj-label {
+      font-size: 13px; font-weight: 700; line-height: 1.3;
+      margin: 6px 0 2px 0; color: var(--ink);
+    }
+    .proj-body {
+      font-size: 13.5px; line-height: 1.6; margin: 0 0 4px 0; color: var(--ink);
+    }
+    .proj-body b { font-weight: 600; }
+
+    /* Project spacer (between cards within same employer) */
+    .proj + .proj { margin-top: 10px; }
+
+    /* ===== Skills ===== */
+    .skills-line {
+      font-size: 13px; line-height: 1.6; margin: 3px 0; color: var(--ink);
+    }
+    .skills-line strong { font-weight: 600; color: var(--ink); }
+
+    /* ===== Public site bar ===== */
+    .site-bar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px clamp(16px, 4vw, 32px);
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      font-size: 13px; line-height: 1;
+    }
+    .site-bar a { text-decoration: none; }
+    .back-link { color: var(--sub); font-weight: 700; letter-spacing: .04em; }
+    .back-link:hover { color: var(--ink); }
+    .download-button {
+      display: inline-block; padding: 9px 14px;
+      background: var(--accent); color: var(--ink);
+      border: 1.5px solid var(--ink); border-right-width: 3px; border-bottom-width: 3px;
+      border-radius: 4px; font-weight: 700;
+    }
+    .download-button:hover { background: #e6b80a; }
+    @media screen {
+      body[data-page-mode="paged"] { padding: 0 0 12mm; background: #eef0f3; }
+      body[data-page-mode="paged"] .sheet { margin-top: 12mm; }
+    }
+    @media screen and (max-width: 820px) {
+      body[data-page-mode="paged"] { padding: 0; background: #fff; }
+      body[data-page-mode="paged"] .sheet {
+        width: 100%; min-height: 0; padding: 22px 18px 36px;
+        margin: 0; box-shadow: none;
+      }
+      .opening-row { flex-wrap: wrap; gap: 2px 12px; }
+      .name { font-size: 24px; }
+      .kw { gap: 8px; }
+    }
+    @media print {
+      .site-bar { display: none; }
+      body[data-page-mode="paged"] { padding: 0; background: #fff; }
+      body[data-page-mode="paged"] .sheet {
+        width: auto; min-height: 0; padding: 0;
+        margin: 0; box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body data-page-mode="paged">
+  <header class="site-bar">
+    <a class="back-link" href="../" aria-label="返回 QUARRY 面试知识库">← QUARRY</a>
+    <a class="download-button" href="Guanlin-Li-Resume.pdf" download="Guanlin-Li-Resume.pdf">Download PDF</a>
+  </header>
+
+  <div class="sheet">
+    <!-- ===== Header ===== -->
+    <div class="opening-spacer"></div>
+    <div class="opening-row">
+      <span class="name">Guanlin Li</span>
+      <span class="contact">darlynli@outlook.com</span>
+    </div>
+    <div class="kw">
+      <span>Enterprise Modernization</span>
+      <span>Legacy Migration</span>
+      <span>Data Consistency</span>
+      <span>Full-stack Delivery</span>
+      <span>AI / LLM</span>
+      <span>Cross-functional Leadership</span>
+    </div>
+
+    <!-- ===== Professional Summary ===== -->
+    <p class="info-line" style="margin: 10px 0 6px; font-size: 13.5px;"><strong>Software engineer, 12 years — enterprise systems end to end.</strong> Led legacy architecture upgrade and performance optimization for Citigroup's CCAR risk platform — 10x faster rendering, migration with zero data differences. Built ML modeling IDE, 0→1 LLM streaming/Agent platform, and Baidu search recommendation SDK. Strong in performance engineering, AI/LLM.</p>
+
+    <!-- ===== Section: Education & Credentials ===== -->
+    <h2 class="section-heading">EDUCATION &amp; CREDENTIALS</h2>
+    <p class="info-line"><strong>Dalian University of Technology</strong> — Bachelor's degree in Software Engineering&nbsp;&nbsp;&nbsp;&nbsp;2010.09 – 2014.07</p>
+    <p class="info-line"><strong>Open Source &amp; Languages:</strong> ECharts PPMC Contributor · English (CET-6 / TOEFL) · Chinese (native)</p>
+
+    <!-- ===== Section: Project Experience ===== -->
+    <h2 class="section-heading">PROJECT EXPERIENCE</h2>
+
+    <!-- Project 1 -->
+    <div class="proj">
+      <p class="proj-title">Risk Scenario Management System — Citigroup | CCAR Stress-Testing Platform Modernization</p>
+      <p class="proj-label">Role &amp; Context</p>
+      <p class="proj-body"><b>Frontend Technical Owner</b> for the risk scenario management module of Citigroup's Federal Reserve CCAR stress-testing platform, integrating global risk scenarios and time-series data for modeling, approval, and regulatory reporting.</p>
+      <p class="proj-label">Key Technical Actions</p>
+      <p class="proj-body">Led legacy modernization <b>ExtJS 4 (MVC) → ExtJS 6 (MVVM)</b> and Ant → Maven. Contributed to <b>SQL → MongoDB</b> migration and led data-model flattening, precision-safe storage, and server-side date handling to prevent floating-point and timezone/DST errors. Re-engineered a multidimensional grid with virtual scrolling and column search for <b>10x faster rendering</b> (minutes → seconds).</p>
+      <p class="proj-label">Delivery &amp; Results</p>
+      <p class="proj-body">Led parallel-run migration with report-level reconciliation and quarterly cutovers — <b>production migration with zero data differences</b>. Coordinated Java backend, data, risk-analyst, and US teams on API contracts and data definitions. </p>
+      <p class="proj-label">Tech</p>
+      <p class="proj-body">ExtJS 4/6 · JavaScript · MVVM · Maven · SQL · MongoDB</p>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj">
+      <p class="proj-title">AI Studio — Machine Learning Platform | 4Paradigm — DAG Orchestration &amp; Monorepo Governance</p>
+      <p class="proj-label">Role &amp; Context</p>
+      <p class="proj-body">Core developer of an enterprise AI modeling IDE covering operator management, SolutionPath workflows, model visualization, and DAG orchestration for visual AI pipeline construction.</p>
+      <p class="proj-label">Key Technical Actions</p>
+      <p class="proj-body">Built operator and DAG workflow capabilities and <b>optimized state management and rendering</b> for large graphs with high-frequency updates. Managed <b>20+ projects in a monorepo</b> (Yarn Workspaces, Git Submodules), introduced plugin architecture and shared modules, and standardized dependency and version upgrades.</p>
+      <p class="proj-label">Delivery &amp; Results</p>
+      <p class="proj-body">Delivered to leading enterprise customers including Yum China; received 4Paradigm's <b>Annual Special Award</b>. </p>
+      <p class="proj-label">Tech</p>
+      <p class="proj-body">JavaScript · Yarn Workspaces · Git Submodules · Plugin Architecture · DAG · Performance Optimization</p>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="proj">
+      <p class="proj-title">Search Recommendation &amp; Content Discovery | Baidu — Cross-platform Architecture &amp; Reusable SDK</p>
+      <p class="proj-label">Role &amp; Context</p>
+      <p class="proj-body">Frontend engineer on Baidu search recommendation, expanding search-result cards (Page A) to a discovery feed (Page C) and third-party landing pages; focused on <b>SSR → CSR</b>, SDK design, pre-rendering, and observability.</p>
+      <p class="proj-label">Key Technical Actions</p>
+      <p class="proj-body">Owned pagination, CSR card rendering, navigation, and SDK packaging; built a unified discovery-feed SDK reused by DQA, Search Page C, and third-party pages. Contributed to client-native → <b>SSR + Client JS</b> migration, owning card expand/collapse, dynamic add/remove, async updates, and pagination sync. Drove scroll-triggered pre-rendering (400/600/800px A/B tests) and unified query classification, signals, and fallback.</p>
+      <p class="proj-label">Delivery &amp; Results</p>
+      <p class="proj-body">Cut new-scenario integration from <b>2 weeks to 3 days</b> and iteration cycles from <b>2+ weeks to ~1 day</b>; built funnel monitoring and refactored core code <b>1,646 → 352 lines</b>. Team results: 169M daily impressions; horizontal cards +4M search minutes/day; DQA feed +4–5% duration; ~40M daily PVs. </p>
+      <p class="proj-label">Tech</p>
+      <p class="proj-body">JavaScript · SAN · SSR/CSR · SDK · Pre-rendering · A/B Testing</p>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="proj">
+      <p class="proj-title">Enigma — LLM Conversational Platform | Shanghai Digital Brain Institute — Streaming Engine &amp; Agent State Management</p>
+      <p class="proj-label">Role &amp; Context</p>
+      <p class="proj-body">Led frontend architecture and cross-team delivery of an LLM conversational platform <b>0→1</b> for industrial, healthcare, and RPA scenarios; abstracted <b>enigma-stream</b> and <b>enigma-sse</b> streaming frameworks.</p>
+      <p class="proj-label">Key Technical Actions</p>
+      <p class="proj-body">Designed unified <b>SSE / WebSocket / XHR</b> transport with fallback, stream resumption, and error recovery; built an <b>Agent-loop state machine</b> for text generation, tool calls, execution, and multi-turn orchestration. Added QA-pair/context lifecycle and an Extension-based SDK; built Function Calling UI, runtime Timeline tracing, and Markdown/code/multimodal rendering.</p>
+      <p class="proj-label">Delivery &amp; Results</p>
+      <p class="proj-body">Integrated knowledge Q&amp;A, RAG, Function Calling, and Agent orchestration; established CI/CD and Docker deployment; shifted solutions to configuration + custom extensions across three industries. </p>
+      <p class="proj-label">Tech</p>
+      <p class="proj-body">JavaScript · SSE · WebSocket · Agent State Machine · Function Calling · RAG · Extension SDK · Docker</p>
+    </div>
+
+    <!-- ===== Section: Work Experience ===== -->
+    <h2 class="section-heading">WORK EXPERIENCE</h2>
+    <div class="employer-block">
+      <p class="employer-line">Baidu Inc. — Beijing, China | Frontend Engineer — 2023.11 – 2026.10</p>
+      <p class="employer-summary">Search recommendation, content discovery, Aladdin, and AI productivity.</p>
+    </div>
+    <div class="employer-block">
+      <p class="employer-line">Shanghai Digital Brain Institute — Beijing, China | Frontend Engineer — 2022.06 – 2023.06</p>
+      <p class="employer-summary">AI products, industry solutions, and LLM applications; frontend architecture and shared components.</p>
+    </div>
+    <div class="employer-block">
+      <p class="employer-line">4Paradigm — Shanghai, China | Frontend Engineer — 2018.04 – 2022.06</p>
+      <p class="employer-summary">Machine learning platform, annotation platform, and credit risk solutions.</p>
+    </div>
+    <div class="employer-block">
+      <p class="employer-line">Citigroup (Citi) — Shanghai, China | Frontend-Oriented Full-Stack Engineer — 2014.07 – 2018.04</p>
+      <p class="employer-summary">Financial risk systems; frontend technical owner for the CCAR risk scenario platform.</p>
+    </div>
+
+
+    <!-- ===== Section: Skills & Additional ===== -->
+    <h2 class="section-heading">SKILLS &amp; ADDITIONAL</h2>
+    <p class="skills-line"><strong>Full-stack &amp; Data:</strong> JavaScript · TypeScript · REST APIs · SQL · MongoDB · CI/CD · Docker · K8s</p>
+    <p class="skills-line"><strong>Enterprise Systems:</strong> Legacy Modernization · Data Reconciliation · Parallel-run Migration</p>
+    <p class="skills-line"><strong>Engineering:</strong> Monorepo · SDK / Extension Design · Performance Engineering · A/B Testing</p>
+    <p class="skills-line"><strong>AI / LLM:</strong> Agent Pipelines · RAG · Function Calling · SSE / WebSocket · AI-assisted Development</p>
+  </div>
+
+</body>
+</html>
