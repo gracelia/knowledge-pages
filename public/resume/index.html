@@ -157,12 +157,30 @@
         border: none;
         border-radius: 0;
         background: none;
-        padding: 8px 0;
+        padding: 6px 0;
         margin: 0;
+        break-inside: auto;
+        page-break-inside: auto;
+        orphans: 3;
+        widows: 3;
       }
       .proj + .proj {
         margin-top: 0;
         border-top: 1px solid var(--line);
+      }
+      .proj-title {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .proj-label {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .proj-body {
+        orphans: 2;
+        widows: 2;
       }
     }
 
