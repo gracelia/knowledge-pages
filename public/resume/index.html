@@ -4,13 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guanlin Li — Resume — Full-stack Engineer</title>
-  <meta name="description" content="Guanlin Li — Software engineer with 12 years of experience delivering enterprise systems end to end: legacy modernization, data migration, and full-stack delivery.">
-  <link rel="canonical" href="https://gracelia.github.io/knowledge-pages/resume/">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Guanlin Li — Resume">
-  <meta property="og:description" content="Software engineer with 12 years of experience delivering enterprise systems end to end.">
-  <meta property="og:url" content="https://gracelia.github.io/knowledge-pages/resume/">
   <style>
     /* ===== Page System: A4, 20mm margins ===== */
     @page { size: A4 portrait; margin: 20mm; }
@@ -37,6 +30,70 @@
       print-color-adjust: exact;
     }
 
+    /* ===== Toolbar (screen only) ===== */
+    .toolbar {
+      position: sticky; z-index: 10; top: 6px;
+      display: flex; align-items: center; gap: 7px;
+      width: max-content; max-width: calc(100vw - 32px);
+      margin: 6px auto 8px;
+      padding: 7px 10px;
+      border: 1px solid #d3d7df; border-radius: 8px;
+      background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+      color: #334155; font: 13px/1 Arial, "Microsoft YaHei", sans-serif;
+    }
+    .toolbar label, .toolbar-title { color: #475569; font-weight: 700; white-space: nowrap; }
+    .toolbar button, .toolbar select {
+      height: 32px; border-radius: 5px; font: inherit;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .15s ease;
+    }
+    .print-button {
+      flex: 0 0 auto; padding: 0 12px;
+      border: 1px solid var(--ink); background: var(--accent); color: var(--ink);
+      cursor: pointer; font-weight: 700;
+    }
+    .print-button:hover { background: #e6b80a; }
+    .page-mode-select {
+      min-width: 148px; padding: 0 7px;
+      border: 1px solid #cbd5e1; background: #fff; color: #1e293b; cursor: pointer;
+    }
+    .format-select {
+      min-width: 100px; padding: 0 7px;
+      border: 1px solid #cbd5e1; background: #fff; color: #1e293b; cursor: pointer;
+    }
+    .format-select.font-size { min-width: 58px; }
+    .toolbar select:hover, .toolbar select:focus {
+      border-color: #7296d8; box-shadow: 0 0 0 2px rgba(36, 88, 184, .12); outline: none;
+    }
+    .toolbar-divider { width: 1px; height: 22px; background: #e2e8f0; margin: 0 2px; }
+    .tool-button {
+      width: 32px; min-width: 32px; padding: 0;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+      cursor: pointer; font-weight: 700;
+    }
+    .tool-button:hover, .tool-button.active {
+      border-color: #7296d8; background: #eff6ff; color: #1d4ed8;
+    }
+    .history-button { width: auto; min-width: 46px; padding: 0 8px; }
+    .reset-button {
+      height: 32px; padding: 0 10px;
+      border: 1px solid #f0b4b4; border-radius: 5px;
+      background: #fff5f5; color: #b91c1c;
+      cursor: pointer; font: inherit; font-weight: 700;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .reset-button:hover { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .reset-button.armed { border-color: #dc2626; background: #dc2626; color: #fff; }
+    .save-status { color: #64748b; white-space: nowrap; font-size: 12px; }
+    .color-control {
+      display: flex; align-items: center; gap: 4px; height: 32px;
+      padding: 0 5px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; cursor: pointer;
+    }
+    .color-control input { width: 21px; height: 21px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    @media screen and (max-width: 980px) {
+      .toolbar { top: 6px; max-width: calc(100vw - 20px); flex-wrap: wrap; justify-content: center; }
+    }
+    @media print { .toolbar { display: none; } }
+
     /* ===== Sheet ===== */
     .sheet {
       width: 210mm; min-height: 0; padding: 20mm;
@@ -61,6 +118,7 @@
       body[data-page-mode="paged"] .sheet { margin: 0; box-shadow: none; }
       body[data-page-mode="continuous"] .sheet { margin: 0; box-shadow: none; }
     }
+    [contenteditable="true"]:focus { outline: 2px solid #b7caf3; outline-offset: 2px; }
 
     /* ===== Header Block ===== */
     .opening-spacer { height: 8pt; line-height: 1; }
@@ -151,63 +209,71 @@
     /* Project spacer (between cards within same employer) */
     .proj + .proj { margin-top: 10px; }
 
+    /* ===== Compact print: replace card border with horizontal rule ===== */
+    @media print {
+      .proj {
+        border: none;
+        border-radius: 0;
+        background: none;
+        padding: 8px 0;
+        margin: 0;
+      }
+      .proj + .proj {
+        margin-top: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
     /* ===== Skills ===== */
     .skills-line {
       font-size: 13px; line-height: 1.6; margin: 3px 0; color: var(--ink);
     }
     .skills-line strong { font-weight: 600; color: var(--ink); }
-
-    /* ===== Public site bar ===== */
-    .site-bar {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px clamp(16px, 4vw, 32px);
-      background: rgba(255, 255, 255, .94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      font-size: 13px; line-height: 1;
-    }
-    .site-bar a { text-decoration: none; }
-    .back-link { color: var(--sub); font-weight: 700; letter-spacing: .04em; }
-    .back-link:hover { color: var(--ink); }
-    .download-button {
-      display: inline-block; padding: 9px 14px;
-      background: var(--accent); color: var(--ink);
-      border: 1.5px solid var(--ink); border-right-width: 3px; border-bottom-width: 3px;
-      border-radius: 4px; font-weight: 700;
-    }
-    .download-button:hover { background: #e6b80a; }
-    @media screen {
-      body[data-page-mode="paged"] { padding: 0 0 12mm; background: #eef0f3; }
-      body[data-page-mode="paged"] .sheet { margin-top: 12mm; }
-    }
-    @media screen and (max-width: 820px) {
-      body[data-page-mode="paged"] { padding: 0; background: #fff; }
-      body[data-page-mode="paged"] .sheet {
-        width: 100%; min-height: 0; padding: 22px 18px 36px;
-        margin: 0; box-shadow: none;
-      }
-      .opening-row { flex-wrap: wrap; gap: 2px 12px; }
-      .name { font-size: 24px; }
-      .kw { gap: 8px; }
-    }
-    @media print {
-      .site-bar { display: none; }
-      body[data-page-mode="paged"] { padding: 0; background: #fff; }
-      body[data-page-mode="paged"] .sheet {
-        width: auto; min-height: 0; padding: 0;
-        margin: 0; box-shadow: none;
-      }
-    }
   </style>
 </head>
 <body data-page-mode="paged">
-  <header class="site-bar">
-    <a class="back-link" href="../" aria-label="返回 QUARRY 面试知识库">← QUARRY</a>
-    <a class="download-button" href="Guanlin-Li-Resume.pdf" download="Guanlin-Li-Resume.pdf">Download PDF</a>
-  </header>
+  <div class="toolbar">
+    <label for="pageMode">Page mode</label>
+    <select id="pageMode" class="page-mode-select" aria-label="选择页面模式">
+      <option value="paged">A4 paged</option>
+      <option value="continuous">A4 continuous</option>
+    </select>
+    <span class="toolbar-divider" aria-hidden="true"></span>
+    <button class="tool-button history-button" type="button" data-command="undo" title="Undo" aria-label="Undo">Undo</button>
+    <button class="tool-button history-button" type="button" data-command="redo" title="Redo" aria-label="Redo">Redo</button>
+    <label for="fontFamily">Font</label>
+    <select class="format-select" id="fontFamily" title="Font" aria-label="Font">
+      <option value="pingfang">System Sans</option>
+      <option value="yahei">Helvetica / Arial</option>
+      <option value="simhei">Sans Serif</option>
+      <option value="simsun">Serif</option>
+      <option value="arial">Arial</option>
+      <option value="times">Times New Roman</option>
+      <optgroup label="本地字体" id="localFontGroup"></optgroup>
+    </select>
+    <input id="fontFileInput" type="file" accept=".ttf,.otf,.ttc,.woff,.woff2" multiple hidden aria-label="选择本地字体文件">
+    <button class="tool-button history-button" type="button" id="localFontButton" title="读取系统中已安装的字体（需浏览器授权）">本地字体</button>
+    <button class="tool-button history-button" type="button" id="importFontButton" title="导入本地字体文件（TTF / OTF / WOFF / WOFF2）">导入字体</button>
+    <label for="fontSize">Size</label>
+    <select class="format-select font-size" id="fontSize" title="Font size" aria-label="Font size">
+      <option value="10px">10</option>
+      <option value="11px">11</option>
+      <option value="12px">12</option>
+      <option value="13px" selected>13</option>
+      <option value="14px">14</option>
+      <option value="16px">16</option>
+      <option value="18px">18</option>
+      <option value="22px">22</option>
+      <option value="26px">26</option>
+    </select>
+    <label class="color-control" title="Text color"><span>Color</span><input id="textColor" type="color" value="#0a0a0a" aria-label="Text color"></label>
+    <button class="tool-button" type="button" data-command="bold" title="Bold"><strong>B</strong></button>
+    <button class="reset-button" type="button" id="resetButton" title="Clear all edits and restore initial content">Reset</button>
+    <span id="saveStatus" class="save-status" role="status" aria-live="polite">Auto-save on</span>
+    <button class="print-button" type="button" onclick="window.print()">Print / Export PDF</button>
+  </div>
 
-  <div class="sheet">
+  <div class="sheet" contenteditable="true">
     <!-- ===== Header ===== -->
     <div class="opening-spacer"></div>
     <div class="opening-row">
@@ -267,9 +333,9 @@
       <p class="proj-label">Key Technical Actions</p>
       <p class="proj-body">Built a unified management dashboard covering project management, storage, Notebook environments, Job orchestration, and service monitoring. Established frontend CI/CD pipelines and Grafana-based observability; abstracted recurring industry requirements into standardized platform capabilities.</p>
       <p class="proj-label">Delivery &amp; Results</p>
-      <p class="proj-body">Delivered a unified dashboard spanning AI development, resource management, job orchestration, model serving, and monitoring. Cut monthly GPU resource cost by <b>~50%</b> through unified scheduling and automatic release of idle GPUs.</p>
+      <p class="proj-body">Delivered a unified dashboard spanning AI development, resource management, job orchestration, model serving, and monitoring; it supports unified resource scheduling and idle-GPU release, helping cut monthly GPU cost by <b>~50%</b>.</p>
       <p class="proj-label">Tech</p>
-      <p class="proj-body">React · JavaScript · Private Cloud · Grafana · CI/CD · Notebook · Job Orchestration · Observability</p>
+      <p class="proj-body">React · JavaScript · Volcano Engine · Grafana · CI/CD · Notebook · Job Orchestration · Observability</p>
     </div>
 
     <!-- Project 4 -->
@@ -325,5 +391,287 @@
     <p class="skills-line"><strong>AI / LLM:</strong> Tool Calling · Text Generation · RAG · Function Calling · SSE / WebSocket · AI-assisted Development</p>
   </div>
 
+  <script>
+    (() => {
+      const pageMode = document.querySelector('#pageMode');
+      const modeStorageKey = 'naisnow-resume-page-mode';
+      const contentStoragePrefix = 'naisnow-resume-content-v1';
+      const sheets = Array.from(document.querySelectorAll('div.sheet[contenteditable="true"]'));
+      const saveStatus = document.querySelector('#saveStatus');
+      let saveTimer = null;
+
+      const setSaveStatus = (text) => {
+        if (saveStatus) saveStatus.textContent = text;
+      };
+      const getStoredValue = (key) => {
+        try { return localStorage.getItem(key); } catch (error) { return null; }
+      };
+      const setStoredValue = (key, value) => {
+        try { localStorage.setItem(key, value); return true; }
+        catch (error) { setSaveStatus('自动保存不可用'); return false; }
+      };
+      const hashText = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index += 1) {
+          hash ^= text.charCodeAt(index);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16);
+      };
+      const contentStorageKey = `${contentStoragePrefix}-${hashText(window.location.href)}`;
+      const originalSheets = sheets.map((sheet) => sheet.innerHTML);
+      const templateHash = hashText(JSON.stringify(originalSheets));
+      const restoreSavedContent = () => {
+        const raw = getStoredValue(contentStorageKey);
+        if (!raw) return;
+        try {
+          const saved = JSON.parse(raw);
+          if (saved.templateHash !== templateHash || !Array.isArray(saved.sheets) || saved.sheets.length !== sheets.length) {
+            setSaveStatus('模板已更新，未恢复旧内容');
+            return;
+          }
+          sheets.forEach((sheet, index) => {
+            if (typeof saved.sheets[index] === 'string') sheet.innerHTML = saved.sheets[index];
+          });
+          setSaveStatus('已恢复上次编辑');
+        } catch (error) { setSaveStatus('自动保存已开启'); }
+      };
+      const saveContent = () => {
+        if (!sheets.length) return;
+        const saved = setStoredValue(contentStorageKey, JSON.stringify({
+          version: 2, templateHash,
+          sheets: sheets.map((sheet) => sheet.innerHTML),
+          savedAt: new Date().toISOString()
+        }));
+        if (saved) setSaveStatus('已自动保存');
+      };
+      const scheduleSave = () => {
+        setSaveStatus('保存中...');
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(saveContent, 350);
+      };
+
+      restoreSavedContent();
+      sheets.forEach((sheet) => sheet.addEventListener('input', scheduleSave));
+      window.addEventListener('beforeunload', saveContent);
+
+      const applyMode = (mode) => {
+        document.body.dataset.pageMode = mode;
+        pageMode.value = mode;
+      };
+      applyMode(getStoredValue(modeStorageKey) || 'paged');
+      pageMode.addEventListener('change', () => {
+        applyMode(pageMode.value);
+        setStoredValue(modeStorageKey, pageMode.value);
+      });
+
+      const resetButton = document.querySelector('#resetButton');
+      const resetEditor = () => {
+        try { localStorage.removeItem(contentStorageKey); } catch (error) { /* 忽略 */ }
+        sheets.forEach((sheet, index) => { sheet.innerHTML = originalSheets[index]; });
+        setSaveStatus('已恢复初始内容');
+      };
+      if (resetButton) {
+        let armed = false;
+        let disarmTimer = null;
+        const disarm = () => {
+          armed = false;
+          resetButton.classList.remove('armed');
+          resetButton.textContent = '重置';
+          window.clearTimeout(disarmTimer);
+        };
+        resetButton.addEventListener('click', () => {
+          if (!armed) {
+            armed = true;
+            resetButton.classList.add('armed');
+            resetButton.textContent = '再点一次确认重置';
+            window.clearTimeout(disarmTimer);
+            disarmTimer = window.setTimeout(disarm, 3000);
+            return;
+          }
+          disarm();
+          resetEditor();
+        });
+        resetButton.addEventListener('mouseleave', () => {
+          if (armed) disarmTimer = window.setTimeout(disarm, 800);
+        });
+        resetButton.addEventListener('mouseenter', () => { window.clearTimeout(disarmTimer); });
+      }
+
+      const editorSelector = '[contenteditable="true"]';
+      const getElement = (node) => node && (node.nodeType === 1 ? node : node.parentElement);
+      const isEditorSelection = (node) => {
+        const element = getElement(node);
+        return Boolean(element && element.closest(editorSelector) && !element.closest('.toolbar'));
+      };
+      let savedRange = null;
+      document.addEventListener('selectionchange', () => {
+        const selection = window.getSelection();
+        if (selection.rangeCount && isEditorSelection(selection.anchorNode) && isEditorSelection(selection.focusNode)) {
+          savedRange = selection.getRangeAt(0).cloneRange();
+        }
+      });
+      const restoreSelection = () => {
+        if (!savedRange) return false;
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(savedRange);
+        return true;
+      };
+      const runCommand = (command, value = null) => {
+        if (!restoreSelection()) return;
+        document.execCommand(command, false, value);
+        scheduleSave();
+      };
+      document.querySelectorAll('.tool-button[data-command]').forEach((button) => {
+        button.addEventListener('mousedown', (event) => event.preventDefault());
+        button.addEventListener('click', () => runCommand(button.dataset.command));
+      });
+
+      const fontFamilies = {
+        pingfang: '"PingFang SC", -apple-system, "Microsoft YaHei", sans-serif',
+        yahei: '"Microsoft YaHei", sans-serif',
+        simhei: 'SimHei, 黑体, "Microsoft YaHei", sans-serif',
+        simsun: 'SimSun, 宋体, serif',
+        arial: 'Arial, sans-serif',
+        times: '"Times New Roman", serif'
+      };
+      const fontFamilySelect = document.querySelector('#fontFamily');
+      const localFontGroup = fontFamilySelect ? fontFamilySelect.querySelector('#localFontGroup') : null;
+      const fontFileInput = document.querySelector('#fontFileInput');
+      const localFontButton = document.querySelector('#localFontButton');
+      const importFontButton = document.querySelector('#importFontButton');
+      const localFontValuePrefix = 'local:';
+      const removeLocalFontsValue = '__remove_local_fonts__';
+      const supportsLocalFonts = 'FontFace' in window && 'fonts' in document;
+      const installedFontBlocklist = ['icon', 'emoji', 'symbol', 'wingdings', 'webdings', 'dingbat', 'awesome'];
+      const fontFaces = new Map();
+      let localFonts = [];
+      let installedFontNames = [];
+
+      const registerLocalFont = async (name, dataUrl) => {
+        const fontFace = new FontFace(name, `url(${dataUrl})`);
+        await fontFace.load();
+        const previous = fontFaces.get(name);
+        if (previous) document.fonts.delete(previous);
+        document.fonts.add(fontFace);
+        fontFaces.set(name, fontFace);
+      };
+      const refreshLocalFontOptions = () => {
+        if (!localFontGroup) return;
+        const names = [];
+        installedFontNames.forEach((name) => { if (!names.includes(name)) names.push(name); });
+        localFonts.forEach((font) => { if (!names.includes(font.name)) names.push(font.name); });
+        localFontGroup.innerHTML = '';
+        names.forEach((name) => {
+          const option = document.createElement('option');
+          option.value = localFontValuePrefix + name;
+          option.textContent = name;
+          localFontGroup.appendChild(option);
+        });
+        if (names.length) {
+          const removeOption = document.createElement('option');
+          removeOption.value = removeLocalFontsValue;
+          removeOption.textContent = '移除全部本地字体';
+          localFontGroup.appendChild(removeOption);
+        }
+      };
+      const importFontFile = (file) => new Promise((resolve) => {
+        const name = (file.name || '本地字体').replace(/\.(ttf|otf|ttc|woff2?|sfnt)$/i, '').trim() || '本地字体';
+        const reader = new FileReader();
+        reader.addEventListener('load', async () => {
+          const dataUrl = String(reader.result || '');
+          try { await registerLocalFont(name, dataUrl); }
+          catch (error) { setSaveStatus('字体文件无法解析'); resolve(); return; }
+          localFonts = localFonts.filter((font) => font.name !== name);
+          localFonts.push({ name, data: dataUrl });
+          setSaveStatus('本地字体已导入（刷新后需重新导入）');
+          resolve();
+        });
+        reader.addEventListener('error', () => { setSaveStatus('字体文件无法读取'); resolve(); });
+        reader.readAsDataURL(file);
+      });
+      const loadInstalledFonts = async () => {
+        if (typeof window.queryLocalFonts !== 'function') {
+          setSaveStatus('当前浏览器不支持读取本地字体，可用「导入字体」');
+          return;
+        }
+        setSaveStatus('正在读取本地字体...');
+        try {
+          const fonts = await window.queryLocalFonts();
+          const families = new Set();
+          fonts.forEach((font) => {
+            if (!font || typeof font.family !== 'string') return;
+            const family = font.family.trim();
+            if (!family) return;
+            const lower = family.toLowerCase();
+            if (installedFontBlocklist.some((part) => lower.includes(part))) return;
+            families.add(family);
+          });
+          installedFontNames = Array.from(families).sort((a, b) => a.localeCompare(b));
+          refreshLocalFontOptions();
+          setSaveStatus(`已读取 ${installedFontNames.length} 个本地字体`);
+        } catch (error) {
+          setSaveStatus(error && error.name === 'NotAllowedError' ? '已拒绝本地字体读取权限' : '本地字体读取失败');
+        }
+      };
+      const removeAllLocalFonts = () => {
+        fontFaces.forEach((fontFace) => document.fonts.delete(fontFace));
+        fontFaces.clear();
+        localFonts = [];
+        installedFontNames = [];
+        refreshLocalFontOptions();
+        setSaveStatus('已清除本地字体');
+      };
+      fontFamilySelect?.addEventListener('change', (event) => {
+        const value = event.target.value;
+        if (value === removeLocalFontsValue) { removeAllLocalFonts(); event.target.value = 'pingfang'; return; }
+        if (value.startsWith(localFontValuePrefix)) {
+          const name = value.slice(localFontValuePrefix.length);
+          runCommand('fontName', `"${name}", "Microsoft YaHei", sans-serif`);
+          return;
+        }
+        runCommand('fontName', fontFamilies[value]);
+      });
+      localFontButton?.addEventListener('mousedown', (event) => event.preventDefault());
+      localFontButton?.addEventListener('click', () => { loadInstalledFonts(); });
+      importFontButton?.addEventListener('mousedown', (event) => event.preventDefault());
+      importFontButton?.addEventListener('click', () => {
+        if (!supportsLocalFonts) { setSaveStatus('当前浏览器不支持导入字体文件'); return; }
+        fontFileInput?.click();
+      });
+      fontFileInput?.addEventListener('change', async (event) => {
+        const files = Array.from(event.target.files || []);
+        event.target.value = '';
+        if (!files.length) return;
+        setSaveStatus('正在导入字体...');
+        for (const file of files) await importFontFile(file);
+        refreshLocalFontOptions();
+      });
+
+      const applyInlineStyle = (property, value) => {
+        if (!restoreSelection()) return;
+        const selection = window.getSelection();
+        if (!selection.rangeCount || selection.isCollapsed) return;
+        const range = selection.getRangeAt(0);
+        const wrapper = document.createElement('span');
+        wrapper.style[property] = value;
+        wrapper.appendChild(range.extractContents());
+        range.insertNode(wrapper);
+        const newRange = document.createRange();
+        newRange.selectNodeContents(wrapper);
+        selection.removeAllRanges();
+        selection.addRange(newRange);
+        savedRange = newRange.cloneRange();
+        scheduleSave();
+      };
+      document.querySelector('#fontSize').addEventListener('change', (event) => {
+        applyInlineStyle('fontSize', event.target.value);
+      });
+      document.querySelector('#textColor').addEventListener('input', (event) => {
+        runCommand('foreColor', event.target.value);
+      });
+    })();
+  </script>
 </body>
 </html>
