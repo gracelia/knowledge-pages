@@ -236,18 +236,31 @@
 
     <!-- Project 1 -->
     <div class="proj">
-      <p class="proj-title">Risk Scenario Management System — Citigroup | CCAR Stress-Testing Platform Modernization</p>
+      <p class="proj-title">Search Recommendation &amp; Content Discovery | Baidu — Cross-platform Architecture &amp; Reusable SDK</p>
       <p class="proj-label">Role &amp; Context</p>
-      <p class="proj-body"><b>Frontend Technical Owner</b> for the risk scenario management module of Citigroup's Federal Reserve CCAR stress-testing platform, integrating global risk scenarios and time-series data for modeling, approval, and regulatory reporting.</p>
+      <p class="proj-body">Frontend engineer on Baidu search recommendation, expanding search-result cards (Page A) to a discovery feed (Page C) and third-party landing pages; focused on <b>SSR → CSR</b>, SDK design, pre-rendering, and observability.</p>
       <p class="proj-label">Key Technical Actions</p>
-      <p class="proj-body">Led legacy modernization <b>ExtJS 4 (MVC) → ExtJS 6 (MVVM)</b> and Ant → Maven. Contributed to <b>SQL → MongoDB</b> migration and led data-model flattening, precision-safe storage, and server-side date handling to prevent floating-point and timezone/DST errors. Re-engineered a multidimensional grid with virtual scrolling and column search for <b>10x faster rendering</b> (minutes → seconds).</p>
+      <p class="proj-body">Owned pagination, CSR card rendering, navigation, and SDK packaging; built a unified discovery-feed SDK reused by DQA, Search Page C, and third-party pages. Contributed to client-native → <b>SSR + Client JS</b> migration, owning card expand/collapse, dynamic add/remove, async updates, and pagination sync. Drove scroll-triggered pre-rendering (400/600/800px A/B tests) and unified query classification, signals, and fallback.</p>
       <p class="proj-label">Delivery &amp; Results</p>
-      <p class="proj-body">Led parallel-run migration with report-level reconciliation and quarterly cutovers — <b>production migration with zero data differences</b>. Coordinated Java backend, data, risk-analyst, and US teams on API contracts and data definitions. </p>
+      <p class="proj-body">Cut new-scenario integration from <b>2 weeks to 3 days</b> and iteration cycles from <b>2+ weeks to ~1 day</b>; built funnel monitoring and refactored core code <b>1,646 → 352 lines</b>. Team results: 169M daily impressions; horizontal cards +4M search minutes/day; DQA feed +4–5% duration; ~40M daily PVs. </p>
       <p class="proj-label">Tech</p>
-      <p class="proj-body">ExtJS 4/6 · JavaScript · MVVM · Maven · SQL · MongoDB</p>
+      <p class="proj-body">JavaScript · SAN · SSR/CSR · SDK · Pre-rendering · A/B Testing</p>
     </div>
 
     <!-- Project 2 -->
+    <div class="proj">
+      <p class="proj-title">Enigma — LLM Conversational Platform | Shanghai Digital Brain Lab — Streaming Engine &amp; Agent State Management</p>
+      <p class="proj-label">Role &amp; Context</p>
+      <p class="proj-body">Led frontend architecture and cross-team delivery of an LLM conversational platform <b>0→1</b> for industrial, healthcare, and RPA scenarios; abstracted <b>enigma-stream</b> and <b>enigma-sse</b> streaming frameworks.</p>
+      <p class="proj-label">Key Technical Actions</p>
+      <p class="proj-body">Designed unified <b>SSE / WebSocket / XHR</b> transport with fallback, stream resumption, and error recovery; built an <b>Agent-loop state machine</b> for text generation, tool calls, execution, and multi-turn orchestration. Added QA-pair/context lifecycle and an Extension-based SDK; built Function Calling UI, runtime Timeline tracing, and Markdown/code/multimodal rendering.</p>
+      <p class="proj-label">Delivery &amp; Results</p>
+      <p class="proj-body">Integrated knowledge Q&amp;A, RAG, Function Calling, and Agent orchestration; established CI/CD and Docker deployment; shifted solutions to configuration + custom extensions across three industries. </p>
+      <p class="proj-label">Tech</p>
+      <p class="proj-body">JavaScript · SSE · WebSocket · Agent State Machine · Function Calling · RAG · Extension SDK · Docker</p>
+    </div>
+
+    <!-- Project 3 -->
     <div class="proj">
       <p class="proj-title">AI Studio — Machine Learning Platform | 4Paradigm — DAG Orchestration &amp; Monorepo Governance</p>
       <p class="proj-label">Role &amp; Context</p>
@@ -260,32 +273,18 @@
       <p class="proj-body">JavaScript · Yarn Workspaces · Git Submodules · Plugin Architecture · DAG · Performance Optimization</p>
     </div>
 
-    <!-- Project 3 -->
-    <div class="proj">
-      <p class="proj-title">Search Recommendation &amp; Content Discovery | Baidu — Cross-platform Architecture &amp; Reusable SDK</p>
-      <p class="proj-label">Role &amp; Context</p>
-      <p class="proj-body">Frontend engineer on Baidu search recommendation, expanding search-result cards (Page A) to a discovery feed (Page C) and third-party landing pages; focused on <b>SSR → CSR</b>, SDK design, pre-rendering, and observability.</p>
-      <p class="proj-label">Key Technical Actions</p>
-      <p class="proj-body">Owned pagination, CSR card rendering, navigation, and SDK packaging; built a unified discovery-feed SDK reused by DQA, Search Page C, and third-party pages. Contributed to client-native → <b>SSR + Client JS</b> migration, owning card expand/collapse, dynamic add/remove, async updates, and pagination sync. Drove scroll-triggered pre-rendering (400/600/800px A/B tests) and unified query classification, signals, and fallback.</p>
-      <p class="proj-label">Delivery &amp; Results</p>
-      <p class="proj-body">Cut new-scenario integration from <b>2 weeks to 3 days</b> and iteration cycles from <b>2+ weeks to ~1 day</b>; built funnel monitoring and refactored core code <b>1,646 → 352 lines</b>. Team results: 169M daily impressions; horizontal cards +4M search minutes/day; DQA feed +4–5% duration; ~40M daily PVs. </p>
-      <p class="proj-label">Tech</p>
-      <p class="proj-body">JavaScript · SAN · SSR/CSR · SDK · Pre-rendering · A/B Testing</p>
-    </div>
-
     <!-- Project 4 -->
     <div class="proj">
-      <p class="proj-title">Enigma — LLM Conversational Platform | Shanghai Digital Brain Institute — Streaming Engine &amp; Agent State Management</p>
+      <p class="proj-title">Risk Scenario Management System — Citigroup | CCAR Stress-Testing Platform Modernization</p>
       <p class="proj-label">Role &amp; Context</p>
-      <p class="proj-body">Led frontend architecture and cross-team delivery of an LLM conversational platform <b>0→1</b> for industrial, healthcare, and RPA scenarios; abstracted <b>enigma-stream</b> and <b>enigma-sse</b> streaming frameworks.</p>
+      <p class="proj-body"><b>Frontend Technical Owner</b> for the risk scenario management module of Citigroup's Federal Reserve CCAR stress-testing platform, integrating global risk scenarios and time-series data for modeling, approval, and regulatory reporting.</p>
       <p class="proj-label">Key Technical Actions</p>
-      <p class="proj-body">Designed unified <b>SSE / WebSocket / XHR</b> transport with fallback, stream resumption, and error recovery; built an <b>Agent-loop state machine</b> for text generation, tool calls, execution, and multi-turn orchestration. Added QA-pair/context lifecycle and an Extension-based SDK; built Function Calling UI, runtime Timeline tracing, and Markdown/code/multimodal rendering.</p>
+      <p class="proj-body">Led legacy modernization <b>ExtJS 4 (MVC) → ExtJS 6 (MVVM)</b> and Ant → Maven. Contributed to <b>SQL → MongoDB</b> migration and led data-model flattening, precision-safe storage, and server-side date handling to prevent floating-point and timezone/DST errors. Re-engineered a multidimensional grid with virtual scrolling and column search for <b>10x faster rendering</b> (minutes → seconds).</p>
       <p class="proj-label">Delivery &amp; Results</p>
-      <p class="proj-body">Integrated knowledge Q&amp;A, RAG, Function Calling, and Agent orchestration; established CI/CD and Docker deployment; shifted solutions to configuration + custom extensions across three industries. </p>
+      <p class="proj-body">Led parallel-run migration with report-level reconciliation and quarterly cutovers — <b>production migration with zero data differences</b>. Coordinated Java backend, data, risk-analyst, and US teams on API contracts and data definitions. </p>
       <p class="proj-label">Tech</p>
-      <p class="proj-body">JavaScript · SSE · WebSocket · Agent State Machine · Function Calling · RAG · Extension SDK · Docker</p>
+      <p class="proj-body">ExtJS 4/6 · JavaScript · MVVM · Maven · SQL · MongoDB</p>
     </div>
-
     <!-- ===== Section: Work Experience ===== -->
     <h2 class="section-heading">WORK EXPERIENCE</h2>
     <div class="employer-block">
@@ -293,7 +292,7 @@
       <p class="employer-summary">Search recommendation, content discovery, Aladdin, and AI productivity.</p>
     </div>
     <div class="employer-block">
-      <p class="employer-line">Shanghai Digital Brain Institute — Beijing, China | Frontend Engineer — 2022.06 – 2023.06</p>
+      <p class="employer-line">Shanghai Digital Brain Lab — Beijing, China | Frontend Engineer — 2022.06 – 2023.06</p>
       <p class="employer-summary">AI products, industry solutions, and LLM applications; frontend architecture and shared components.</p>
     </div>
     <div class="employer-block">
