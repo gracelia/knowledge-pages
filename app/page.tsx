@@ -21,6 +21,16 @@ export default function Home() {
       </div>
     </section>
 
+    <a id="margin" className="margin-project" href="./margin/">
+      <div>
+        <p className="kicker">个人作品 · INTERACTIVE DEMO</p>
+        <h2>Margin · 英语伴读工作台</h2>
+        <p>读一篇英文短篇，标记生词和短语，听示范，再逐句跟读。</p>
+      </div>
+      <div className="margin-sample" aria-hidden="true">Nora was <mark>proud</mark> of her <mark>perfectly normal</mark> little clock shop…</div>
+      <span>在线体验 →</span>
+    </a>
+
     <section className="map-section" id="map">
       <div className="section-heading"><div><p className="kicker">BUSINESS KNOWLEDGE</p><h2>业务认知 · 产品视角</h2></div><p>每个领域都按同一套骨架沉淀，并补充工程承接与技术难点。</p></div>
       <div className="business-framework"><span>核心问题</span><i>→</i><span>业务流程</span><i>→</i><span>术语与逻辑</span><i>→</i><span>业务价值</span><i>→</i><strong>工程承接</strong></div>
